@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFBFE" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1C1B1F" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="yLingoForge">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/icon-180.png">
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles/tokens.css">
+  <link rel="stylesheet" href="./styles/app.css">
+  <title>yLingoForge</title>
+</head>
+<body>
+  <div id="app">
+    <header class="bar top">
+      <button id="titleButton" class="icon bare" aria-label="Dictionaries"><span data-icon="menu"></span></button>
+      <span class="title-text">
+        <span id="dictTitle">yLingoForge</span>
+        <span id="settingName" class="muted"></span>
+      </span>
+      <input id="searchInput" class="title-input" type="search" placeholder="Search rows" aria-label="Search rows" hidden>
+      <button id="stopButton" class="icon bare" aria-label="Stop" hidden><span data-icon="stop"></span></button>
+      <button id="cardMenuButton" class="icon bare" aria-label="Card actions" hidden><span data-icon="more_vert"></span></button>
+    </header>
+
+    <main id="reader" class="reader">
+      <div class="controls-wrap" id="controlsWrap">
+      <div class="controls-row" role="toolbar" aria-label="Playback">
+        <button id="playButton" aria-label="Play the range"><span class="vh" id="playLabel">Play the range</span><span data-icon="play_arrow"></span></button>
+        <button id="quizButton" class="secondary" aria-label="Quiz"><span data-icon="question_mark"></span></button>
+        <button id="practiceButton" class="secondary" aria-label="Practice pronunciation"><span data-icon="mic"></span></button>
+        <button id="hideButton" class="secondary" aria-label="Hide answers" aria-pressed="false"><span data-icon="visibility"></span></button>
+        <button id="themeButton" class="secondary" aria-label="Theme"><span data-icon="light_mode"></span></button>
+        <button id="searchButton" class="secondary" aria-label="Search rows"><span data-icon="search"></span></button>
+      </div>
+      <span class="row-more" id="controlsMore" aria-hidden="true"><span data-icon="more_horiz"></span></span>
+      </div>
+      <div id="status" role="status"></div>
+      <div id="searchNote" class="search-note" hidden></div>
+      <div id="cards" class="cards"></div>
+      <p id="empty" class="empty" hidden>
+        <span>No dictionaries yet. Import a CSV to begin.</span>
+        <button id="emptyImport" class="primary">Import CSV…</button>
+      </p>
+    </main>
+  </div>
+
+  <div id="blankCurtain" class="blank-curtain" hidden></div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
